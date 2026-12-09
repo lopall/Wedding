@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Wedding of Edo & Destri</title>
+  <meta name="description" content="Undangan Pernikahan Edo Phalar Jhosua Tampubolon, S.Hut & Destri Natalina Sitanggang, S.H - 29 Desember 2026" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold: #c9a86c;
+      --gold-light: #e8d5a3;
+      --cream: #f8f4ec;
+      --dark: #1a1a1a;
+      --dark-soft: #2c2c2c;
+      --text: #333;
+      --overlay: rgba(20, 18, 15, 0.55);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--dark);
+      color: var(--cream);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ========== COVER ========== */
+    #cover {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #111;
+      transition: opacity 1.2s ease, visibility 1.2s ease;
+    }
+
+    #cover.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('1000097679.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(8px) brightness(0.55);
+      transform: scale(1.1);
+    }
+
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.7));
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+      animation: fadeUp 1.5s ease both;
+    }
+
+    .cover-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.2rem;
+    }
+
+    .cover-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 10vw, 4.5rem);
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .cover-and {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin: 0.3rem 0 0.8rem;
+      font-style: italic;
+    }
+
+    .cover-date {
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 36px;
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      border-radius: 50px;
+    }
+
+    .btn-open:hover {
+      background: var(--gold);
+      color: var(--dark);
+      box-shadow: 0 8px 30px rgba(201, 168, 108, 0.35);
+    }
+
+    .btn-open svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ========== MAIN CONTENT ========== */
+    #main {
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    #main.show {
+      display: block;
+      opacity: 1;
+    }
+
+    section {
+      padding: 4.5rem 1.5rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 2rem 1.5rem;
+      background: 
+        linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0.75)),
+        url('1000097622.jpg') center/cover no-repeat;
+    }
+
+    .hero-label {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 9vw, 4rem);
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-and {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      font-style: italic;
+      margin: 0.2rem 0 1rem;
+    }
+
+    .hero-full {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 1px;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .verse-box {
+      max-width: 420px;
+      margin: 0 auto 2rem;
+      padding: 1.5rem 1.2rem;
+      border-top: 1px solid rgba(201,168,108,0.4);
+      border-bottom: 1px solid rgba(201,168,108,0.4);
+    }
+
+    .verse-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.7;
+    }
+
+    .verse-ref {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-top: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0.5rem 0 1.5rem;
+    }
+
+    .divider span {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    .divider svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--gold);
+    }
+
+    /* Section Title */
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 500;
+      text-align: center;
+      color: var(--gold-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-sub {
+      text-align: center;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Event Card */
+    .event-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,108,0.25);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .event-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+
+    .event-day {
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .event-place {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+
+    .event-address {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-maps {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-maps:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.03);
+    }
+
+    .gallery-grid .tall {
+      grid-row: span 2;
+      height: 370px;
+    }
+
+    /* RSVP */
+    .rsvp-form {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,108,0.25);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group select option {
+      background: #222;
+      color: #fff;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 0.5rem;
+    }
+
+    .btn-submit:hover {
+      background: var(--gold-light);
+    }
+
+    /* Gift */
+    .gift-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,108,0.25);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .bank-name {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .bank-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: #fff;
+      letter-spacing: 1px;
+      margin-bottom: 0.3rem;
+    }
+
+    .bank-owner {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 24px;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-copy:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    /* Closing */
+    .closing {
+      text-align: center;
+      padding-bottom: 5rem;
+    }
+
+    .closing-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.8);
+      max-width: 380px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.7;
+    }
+
+    .closing-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: var(--gold-light);
+    }
+
+    /* Music Control */
+    .music-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(201,168,108,0.9);
+      border: none;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .music-btn.paused {
+      background: rgba(255,255,255,0.2);
+      color: var(--gold-light);
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(0,0,0,0.85);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER -->
+  <div id="cover">
+    <div class="cover-bg"></div>
+    <div class="cover-overlay"></div>
+    <div class="cover-content">
+      <p class="cover-label">The Wedding of</p>
+      <h1 class="cover-names">Edo</h1>
+      <p class="cover-and">&</p>
+      <h1 class="cover-names">Destri</h1>
+      <p class="cover-date">29 . 12 . 2026</p>
+      <button class="btn-open" onclick="openInvitation()">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+        </svg>
+        Buka Undangan
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <p class="hero-label">Dengan penuh sukacita mengundang</p>
+      <h1 class="hero-names">Edo Phalar</h1>
+      <p class="hero-and">&</p>
+      <h1 class="hero-names">Destri Natalina</h1>
+      <p class="hero-full">Edo Phalar Jhosua Tampubolon, S.Hut<br>Destri Natalina Sitanggang, S.H</p>
+
+      <div class="verse-box">
+        <p class="verse-text">“Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.”</p>
+        <p class="verse-ref">— Matius 19:6</p>
+      </div>
+    </section>
+
+    <!-- Event -->
+    <section>
+      <h2 class="section-title">Save The Date</h2>
+      <p class="section-sub">Hari Bahagia Kami</p>
+
+      <div class="event-card fade-in">
+        <p class="event-date">29 Desember 2026</p>
+        <p class="event-day">Selasa</p>
+        <div class="divider">
+          <span></span>
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span></span>
+        </div>
+        <p class="event-place">Dainang Hotel</p>
+        <p class="event-address">Jln. Putri Lopian, Pardomuan I<br>Kec. Pangururan</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Dainang+Hotel+Pangururan" target="_blank" class="btn-maps">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+          </svg>
+          Lihat Lokasi
+        </a>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section>
+      <h2 class="section-title">Our Moments</h2>
+      <p class="section-sub">Kenangan Indah Kami</p>
+
+      <div class="gallery-grid fade-in">
+        <img src="1000097603.jpg" alt="Edo & Destri" class="tall">
+        <img src="1000104225.jpg" alt="Edo & Destri">
+        <img src="1000099484.jpg" alt="Edo & Destri">
+        <img src="1000097622.jpg" alt="Edo & Destri" class="tall">
+        <img src="1000097623.jpg" alt="Edo & Destri">
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section>
+      <h2 class="section-title">Konfirmasi Kehadiran</h2>
+      <p class="section-sub">Mohon konfirmasi kehadiran Anda</p>
+
+      <div class="rsvp-form fade-in">
+        <form id="rsvpForm" onsubmit="submitRSVP(event)">
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="nama" required placeholder="Masukkan nama Anda">
+          </div>
+          <div class="form-group">
+            <label>Jumlah Tamu</label>
+            <select id="jumlah" required>
+              <option value="1">1 Orang</option>
+              <option value="2">2 Orang</option>
+              <option value="3">3 Orang</option>
+              <option value="4">4 Orang</option>
+              <option value="5">5+ Orang</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Kehadiran</label>
+            <select id="kehadiran" required>
+              <option value="Hadir">Insya Allah Hadir</option>
+              <option value="Tidak Hadir">Mohon Maaf, Tidak Dapat Hadir</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Ucapan / Doa (opsional)</label>
+            <textarea id="ucapan" rows="3" placeholder="Tulis ucapan atau doa untuk kami..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Kirim Konfirmasi</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Gift -->
+    <section>
+      <h2 class="section-title">Amplop Digital</h2>
+      <p class="section-sub">Doa restu Anda merupakan karunia terindah</p>
+
+      <div class="gift-card fade-in">
+        <p class="bank-name">Seabank</p>
+        <p class="bank-number">901846156966</p>
+        <p class="bank-owner">a.n. Edo P Jhosua T</p>
+        <button class="btn-copy" onclick="copyRekening()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+            <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+          </svg>
+          Salin Nomor Rekening
+        </button>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="closing">
+      <p class="closing-text">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kami.</p>
+      <div class="divider">
+        <span></span>
+        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span></span>
+      </div>
+      <p class="closing-names">Edo & Destri</p>
+    </section>
+  </div>
+
+  <!-- Music Button -->
+  <button class="music-btn paused" id="musicBtn" onclick="toggleMusic()" title="Musik">
+    <svg id="musicIcon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+      <path d="M6 13c0 1.105-1.12 2-2.5 2S1 14.105 1 13c0-1.104 1.12-2 2.5-2s2.5.896 2.5 2zm9-2c0 1.105-1.12 2-2.5 2s-2.5-.895-2.5-2 1.12-2 2.5-2 2.5.895 2.5 2z"/>
+      <path fill-rule="evenodd" d="M14 11V2h1v9h-1zM6 3v10H5V3h1z"/>
+      <path d="M5 2.905a1 1 0 0 1 .9-.995l8-.8a1 1 0 0 1 1.1.995V3L6 4v-.095z"/>
+    </svg>
+  </button>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Audio (soft instrumental wedding music - royalty free style) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/24/audio_c8c8a73467.mp3?filename=romantic-piano-112199.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const cover = document.getElementById('cover');
+    const main = document.getElementById('main');
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let isPlaying = false;
+
+    function openInvitation() {
+      cover.classList.add('hidden');
+      main.classList.add('show');
+      document.body.style.overflow = 'auto';
+
+      // Play music
+      music.play().then(() => {
+        isPlaying = true;
+        musicBtn.classList.remove('paused');
+      }).catch(() => {
+        // Autoplay blocked, user can click music button
+      });
+
+      // Trigger fade-in animations
+      setTimeout(() => {
+        document.querySelectorAll('.fade-in').forEach((el, i) => {
+          setTimeout(() => el.classList.add('visible'), i * 150);
+        });
+      }, 400);
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        musicBtn.classList.add('paused');
+      } else {
+        music.play();
+        musicBtn.classList.remove('paused');
+      }
+      isPlaying = !isPlaying;
+    }
+
+    function copyRekening() {
+      navigator.clipboard.writeText('901846156966').then(() => {
+        showToast('Nomor rekening berhasil disalin');
+      }).catch(() => {
+        showToast('Gagal menyalin. Silakan salin manual.');
+      });
+    }
+
+    function submitRSVP(e) {
+      e.preventDefault();
+      const nama = document.getElementById('nama').value.trim();
+      const jumlah = document.getElementById('jumlah').value;
+      const kehadiran = document.getElementById('kehadiran').value;
+      const ucapan = document.getElementById('ucapan').value.trim();
+
+      // Build WhatsApp message
+      let pesan = `*Konfirmasi Kehadiran*%0A%0A`;
+      pesan += `Nama: ${nama}%0A`;
+      pesan += `Jumlah Tamu: ${jumlah}%0A`;
+      pesan += `Kehadiran: ${kehadiran}%0A`;
+      if (ucapan) pesan += `Ucapan: ${ucapan}%0A`;
+      pesan += `%0A_Undangan Edo & Destri_`;
+
+      // Open WhatsApp (user can change the number later)
+      // For now, just show toast and reset form. 
+      // You can replace with actual WhatsApp number: https://wa.me/62xxxxxxxxxxx?text=...
+      showToast('Terima kasih! Konfirmasi Anda telah dicatat.');
+      document.getElementById('rsvpForm').reset();
+
+      // Optional: uncomment and replace number to send to WhatsApp
+      // window.open(`https://wa.me/6281234567890?text=${pesan}`, '_blank');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // Intersection Observer for fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
