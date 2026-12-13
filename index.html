@@ -477,13 +477,20 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data)
         })
-          .then(res => res.json())
+          .then(async res => {
+            const result = await res.json().catch(() => ({}));
+            if (!res.ok || result.success !== true) {
+              throw new Error(result.error || 'Gagal menyimpan konfirmasi');
+            }
+            return result;
+          })
           .then(() => {
             document.getElementById('rsvpForm').reset();
             showToast('Terima kasih! Konfirmasi berhasil dikirim.');
             renderRSVPList();
           })
-          .catch(() => {
+          .catch(err => {
+            console.error('RSVP submit error:', err);
             showToast('Gagal mengirim. Coba lagi.');
           })
           .finally(() => {
@@ -528,8 +535,9 @@
       list.forEach(item => {
         const badgeColor = item.kehadiran === 'Hadir' ? '#4caf50' : '#e57373';
         const badgeText = item.kehadiran === 'Hadir' ? 'Hadir' : 'Tidak Hadir';
-        const safeNama = (item.nama || '').replace(/</g, '&lt;');
-        const safeUcapan = (item.ucapan || '').replace(/</g, '&lt;');
+        const escapeHTML = value => String(value ?? '').replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
+        const safeNama = escapeHTML(item.nama || '');
+        const safeUcapan = escapeHTML(item.ucapan || '');
         html += `
           <div style="
             background: rgba(255,255,255,0.05);
@@ -562,13 +570,21 @@
 
     function renderRSVPList() {
       if (API_URL) {
-        fetch(API_URL + '/api/ucapan')
-          .then(res => res.json())
+        const container = document.getElementById('rsvpList');
+        if (container) container.innerHTML = '<p style="text-align:center; color:rgba(255,255,255,0.45); font-size:0.95rem; padding:1.5rem 0;">Memuat ucapan...</p>';
+        fetch(API_URL + '/api/ucapan', { method: 'GET', headers: { 'Accept': 'application/json' } })
+          .then(async res => {
+            const result = await res.json().catch(() => null);
+            if (!res.ok) throw new Error((result && result.error) || `HTTP ${res.status}`);
+            if (!Array.isArray(result)) throw new Error('Format data API tidak valid');
+            return result;
+          })
           .then(list => renderList(list))
-          .catch(() => {
-            document.getElementById('rsvpList').innerHTML = `
+          .catch(err => {
+            console.error('Load RSVP error:', err);
+            if (container) container.innerHTML = `
               <p style="text-align:center; color:rgba(255,255,255,0.45); font-size:0.95rem; padding:1.5rem 0;">
-                Gagal memuat ucapan. Periksa koneksi.
+                Ucapan belum dapat dimuat. Silakan coba beberapa saat lagi.
               </p>`;
           });
       } else {
