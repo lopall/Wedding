@@ -81,13 +81,26 @@
 
     .hero {
       min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; position: relative; padding: 2rem 1.5rem;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0.75)), url('1000097622.jpg') center/cover no-repeat;
+      text-align: center; position: relative; padding: 2rem 1.5rem; overflow: hidden;
     }
-    .hero-label { font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.5rem; }
-    .hero-names { font-family: 'Great Vibes', cursive; font-size: clamp(2.6rem, 9vw, 4rem); color: #fff; line-height: 1.2; }
-    .hero-and { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold); font-style: italic; margin: 0.2rem 0 1rem; }
-    .hero-full { font-size: 0.78rem; color: rgba(255,255,255,0.75); letter-spacing: 1px; margin-bottom: 2rem; font-weight: 300; }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('1000097655.jpg');
+      background-size: cover; background-position: center;
+      filter: blur(6px) brightness(0.55);
+      transform: scale(1.08);
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.72));
+      z-index: 1;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-label { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.6rem; line-height: 1.6; max-width: 320px; margin-left: auto; margin-right: auto; }
+    .hero-names { font-family: 'Great Vibes', cursive; font-size: clamp(2.4rem, 9vw, 3.8rem); color: #fff; line-height: 1.15; }
+    .hero-and { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--gold); font-style: italic; margin: 0.35rem 0 0.5rem; }
+    .hero-full { font-size: 0.78rem; color: rgba(255,255,255,0.72); letter-spacing: 0.5px; margin: 0.15rem 0 0.35rem; font-weight: 300; }
 
     .verse-box { max-width: 420px; margin: 0 auto 2rem; padding: 1.5rem 1.2rem; border-top: 1px solid rgba(201,168,108,0.4); border-bottom: 1px solid rgba(201,168,108,0.4); }
     .verse-text { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic; color: rgba(255,255,255,0.9); line-height: 1.7; }
@@ -169,6 +182,30 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Butterfly particles */
+    .butterfly {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      font-size: 22px;
+      will-change: transform, opacity;
+      animation: butterflyFly 2.8s ease-out forwards;
+    }
+    @keyframes butterflyFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+      }
+      20% {
+        opacity: 1;
+        transform: translate(var(--tx1), var(--ty1)) scale(1) rotate(40deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx2), var(--ty2)) scale(0.6) rotate(var(--rot));
+      }
+    }
+
     /* Giscus dark theme override */
     .giscus, .giscus-frame { width: 100% !important; }
   </style>
@@ -197,14 +234,19 @@
   <!-- MAIN -->
   <div id="main">
     <section class="hero">
-      <p class="hero-label">Dengan penuh sukacita mengundang</p>
-      <h1 class="hero-names">Edo Phalar</h1>
-      <p class="hero-and">&</p>
-      <h1 class="hero-names">Destri Natalina</h1>
-      <p class="hero-full">Edo Phalar Jhosua Tampubolon, S.Hut<br>Destri Natalina Sitanggang, S.H</p>
-      <div class="verse-box">
-        <p class="verse-text">“Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.”</p>
-        <p class="verse-ref">— Matius 19:6</p>
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-label">Dengan Penuh Sukacita Mengundang<br>ke acara pernikahan</p>
+        <h1 class="hero-names">Edo Tampubolon</h1>
+        <p class="hero-full">(Edo Phalar Jhosua Tampubolon, S.Hut)</p>
+        <p class="hero-and">&</p>
+        <h1 class="hero-names">Destri Sitanggang</h1>
+        <p class="hero-full">(Destri Natalina br. Sitanggang, S.H)</p>
+        <div class="verse-box" style="margin-top: 1.8rem;">
+          <p class="verse-text">“Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.”</p>
+          <p class="verse-ref">— Matius 19:6</p>
+        </div>
       </div>
     </section>
 
@@ -315,7 +357,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <audio id="bgMusic" loop preload="auto">
+  <audio id="bgMusic" loop preload="auto" playsinline>
     <source src="music.mp3" type="audio/mpeg">
   </audio>
 
@@ -326,30 +368,80 @@
     const musicBtn = document.getElementById('musicBtn');
     let isPlaying = false;
 
-    function openInvitation() {
-      cover.classList.add('hidden');
-      main.classList.add('show');
-      document.body.style.overflow = 'auto';
+    function playMusic() {
       music.play().then(() => {
         isPlaying = true;
         musicBtn.classList.remove('paused');
-      }).catch(() => {});
+      }).catch((err) => {
+        console.log('Autoplay diblokir browser:', err);
+        isPlaying = false;
+        musicBtn.classList.add('paused');
+      });
+    }
+
+    function spawnButterflies() {
+      const btn = document.querySelector('.btn-open');
+      const rect = btn.getBoundingClientRect();
+      const startX = rect.left + rect.width / 2;
+      const startY = rect.top + rect.height / 2;
+      const emojis = ['🦋', '🦋', '✨', '🦋', '🦋'];
+
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement('div');
+        el.className = 'butterfly';
+        el.textContent = emojis[i % emojis.length];
+        el.style.left = startX + 'px';
+        el.style.top = startY + 'px';
+
+        const angle = (Math.random() * 360) * (Math.PI / 180);
+        const dist1 = 40 + Math.random() * 80;
+        const dist2 = 180 + Math.random() * 280;
+        const tx1 = Math.cos(angle) * dist1;
+        const ty1 = Math.sin(angle) * dist1 - 30;
+        const tx2 = Math.cos(angle) * dist2 + (Math.random() - 0.5) * 120;
+        const ty2 = Math.sin(angle) * dist2 - 120 - Math.random() * 200;
+        const rot = (Math.random() - 0.5) * 400;
+
+        el.style.setProperty('--tx1', tx1 + 'px');
+        el.style.setProperty('--ty1', ty1 + 'px');
+        el.style.setProperty('--tx2', tx2 + 'px');
+        el.style.setProperty('--ty2', ty2 + 'px');
+        el.style.setProperty('--rot', rot + 'deg');
+        el.style.animationDelay = (Math.random() * 0.25) + 's';
+        el.style.fontSize = (16 + Math.random() * 14) + 'px';
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      }
+    }
+
+    function openInvitation() {
+      // Animasi kupu-kupu dulu
+      spawnButterflies();
+
+      // Setelah sedikit delay, buka undangan
       setTimeout(() => {
-        document.querySelectorAll('.fade-in').forEach((el, i) => {
-          setTimeout(() => el.classList.add('visible'), i * 150);
-        });
-      }, 400);
+        cover.classList.add('hidden');
+        main.classList.add('show');
+        document.body.style.overflow = 'auto';
+        playMusic();
+
+        setTimeout(() => {
+          document.querySelectorAll('.fade-in').forEach((el, i) => {
+            setTimeout(() => el.classList.add('visible'), i * 150);
+          });
+        }, 300);
+      }, 450);
     }
 
     function toggleMusic() {
       if (isPlaying) {
         music.pause();
         musicBtn.classList.add('paused');
+        isPlaying = false;
       } else {
-        music.play();
-        musicBtn.classList.remove('paused');
+        playMusic();
       }
-      isPlaying = !isPlaying;
     }
 
     function copyRekening() {
