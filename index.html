@@ -362,6 +362,13 @@
   </audio>
 
   <script>
+    // =====================================================
+    // GANTI URL INI setelah Worker Cloudflare kamu siap
+    // Contoh: "https://undangan-ucapan.nama-kamu.workers.dev"
+    // Biarkan kosong ("") dulu jika belum setup Cloudflare
+    // =====================================================
+    const API_URL = "";
+
     const cover = document.getElementById('cover');
     const main = document.getElementById('main');
     const music = document.getElementById('bgMusic');
@@ -456,38 +463,64 @@
       const jumlah = document.getElementById('jumlah').value;
       const kehadiran = document.getElementById('kehadiran').value;
       const ucapan = document.getElementById('ucapan').value.trim();
+      const btn = e.target.querySelector('button[type="submit"]');
 
       if (!nama) return;
 
-      const data = {
-        id: Date.now(),
-        nama: nama,
-        jumlah: jumlah,
-        kehadiran: kehadiran,
-        ucapan: ucapan,
-        waktu: new Date().toLocaleString('id-ID')
-      };
+      const data = { nama, jumlah, kehadiran, ucapan };
 
-      // Simpan ke localStorage
-      let list = JSON.parse(localStorage.getItem('rsvpList') || '[]');
-      list.unshift(data); // terbaru di atas
-      localStorage.setItem('rsvpList', JSON.stringify(list));
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Mengirim...';
+      }
 
-      // Tampilkan ulang
-      renderRSVPList();
-
-      // Reset form
-      document.getElementById('rsvpForm').reset();
-      showToast('Terima kasih! Konfirmasi berhasil dikirim.');
+      // Jika API_URL sudah diisi → simpan ke Cloudflare (terlihat semua orang)
+      if (API_URL) {
+        fetch(API_URL + '/api/ucapan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        })
+          .then(res => res.json())
+          .then(() => {
+            document.getElementById('rsvpForm').reset();
+            showToast('Terima kasih! Konfirmasi berhasil dikirim.');
+            renderRSVPList();
+          })
+          .catch(() => {
+            showToast('Gagal mengirim. Coba lagi.');
+          })
+          .finally(() => {
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = 'Kirim Konfirmasi';
+            }
+          });
+      } else {
+        // Fallback sementara: localStorage (hanya terlihat di perangkat ini)
+        const localData = {
+          id: Date.now(),
+          ...data,
+          waktu: new Date().toLocaleString('id-ID')
+        };
+        let list = JSON.parse(localStorage.getItem('rsvpList') || '[]');
+        list.unshift(localData);
+        localStorage.setItem('rsvpList', JSON.stringify(list));
+        document.getElementById('rsvpForm').reset();
+        showToast('Terima kasih! Konfirmasi berhasil dikirim.');
+        renderRSVPList();
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Kirim Konfirmasi';
+        }
+      }
     }
 
-    function renderRSVPList() {
+    function renderList(list) {
       const container = document.getElementById('rsvpList');
       if (!container) return;
 
-      const list = JSON.parse(localStorage.getItem('rsvpList') || '[]');
-
-      if (list.length === 0) {
+      if (!list || list.length === 0) {
         container.innerHTML = `
           <p style="text-align:center; color:rgba(255,255,255,0.45); font-size:0.95rem; padding:1.5rem 0;">
             Belum ada ucapan. Jadilah yang pertama!
@@ -496,10 +529,11 @@
       }
 
       let html = '';
-
       list.forEach(item => {
         const badgeColor = item.kehadiran === 'Hadir' ? '#4caf50' : '#e57373';
         const badgeText = item.kehadiran === 'Hadir' ? 'Hadir' : 'Tidak Hadir';
+        const safeNama = (item.nama || '').replace(/</g, '&lt;');
+        const safeUcapan = (item.ucapan || '').replace(/</g, '&lt;');
         html += `
           <div style="
             background: rgba(255,255,255,0.05);
@@ -509,7 +543,7 @@
             margin-bottom: 1rem;
           ">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem; gap:0.75rem;">
-              <strong style="color:#fff; font-size:1.05rem;">${item.nama}</strong>
+              <strong style="color:#fff; font-size:1.05rem;">${safeNama}</strong>
               <span style="
                 background:${badgeColor};
                 color:#fff;
@@ -521,14 +555,30 @@
               ">${badgeText}</span>
             </div>
             <div style="font-size:0.78rem; color:rgba(255,255,255,0.5); margin-bottom:0.55rem;">
-              ${item.jumlah} Orang • ${item.waktu}
+              ${item.jumlah || '1'} Orang • ${item.waktu || ''}
             </div>
-            ${item.ucapan ? `<p style="font-size:0.92rem; color:rgba(255,255,255,0.88); line-height:1.55; margin:0; white-space:pre-wrap;">${item.ucapan}</p>` : ''}
+            ${safeUcapan ? `<p style="font-size:0.92rem; color:rgba(255,255,255,0.88); line-height:1.55; margin:0; white-space:pre-wrap;">${safeUcapan}</p>` : ''}
           </div>
         `;
       });
-
       container.innerHTML = html;
+    }
+
+    function renderRSVPList() {
+      if (API_URL) {
+        fetch(API_URL + '/api/ucapan')
+          .then(res => res.json())
+          .then(list => renderList(list))
+          .catch(() => {
+            document.getElementById('rsvpList').innerHTML = `
+              <p style="text-align:center; color:rgba(255,255,255,0.45); font-size:0.95rem; padding:1.5rem 0;">
+                Gagal memuat ucapan. Periksa koneksi.
+              </p>`;
+          });
+      } else {
+        const list = JSON.parse(localStorage.getItem('rsvpList') || '[]');
+        renderList(list);
+      }
     }
 
     function showToast(msg) {
