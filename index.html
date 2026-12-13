@@ -239,7 +239,19 @@
       </div>
     </section>
 
-    <!-- RSVP -->
+    <!-- GIFT / Amplop Digital -->
+    <section>
+      <h2 class="section-title">Amplop Digital</h2>
+      <p class="section-sub">Doa restu Anda merupakan karunia terindah</p>
+      <div class="gift-card fade-in" style="text-align:center;">
+        <p class="bank-name">Seabank</p>
+        <p class="bank-number">901846156966</p>
+        <p class="bank-owner">a.n. Edo P Jhosua T</p>
+        <button class="btn-copy" onclick="copyRekening()">Salin Nomor Rekening</button>
+      </div>
+    </section>
+
+    <!-- RSVP / Konfirmasi Kehadiran -->
     <section>
       <h2 class="section-title">Konfirmasi Kehadiran</h2>
       <p class="section-sub">Mohon konfirmasi kehadiran Anda</p>
@@ -275,39 +287,11 @@
       </div>
     </section>
 
-    <!-- GIFT -->
-    <section>
-      <h2 class="section-title">Amplop Digital</h2>
-      <p class="section-sub">Doa restu Anda merupakan karunia terindah</p>
-      <div class="gift-card fade-in" style="text-align:center;">
-        <p class="bank-name">Seabank</p>
-        <p class="bank-number">901846156966</p>
-        <p class="bank-owner">a.n. Edo P Jhosua T</p>
-        <button class="btn-copy" onclick="copyRekening()">Salin Nomor Rekening</button>
-      </div>
-    </section>
-
-    <!-- COMMENTS (Giscus) -->
+    <!-- Ucapan & Doa (hasil konfirmasi) -->
     <section>
       <h2 class="section-title">Ucapan & Doa</h2>
-      <p class="section-sub">Tinggalkan ucapan dan doa terbaik Anda</p>
-      <div class="comments-box fade-in">
-        <script src="https://giscus.app/client.js"
-          data-repo="lopall/wedding"
-          data-repo-id="R_kgDOWKVUCA"
-          data-category="Announcements"
-          data-category-id="DIC_kwDOWKVUCM4DNBZ7"
-          data-mapping="pathname"
-          data-strict="0"
-          data-reactions-enabled="1"
-          data-emit-metadata="0"
-          data-input-position="bottom"
-          data-theme="dark"
-          data-lang="id"
-          crossorigin="anonymous"
-          async>
-        </script>
-      </div>
+      <p class="section-sub">Terima kasih atas doa dan kehadiran Anda</p>
+      <div id="rsvpList" class="fade-in" style="margin-top: 0.5rem;"></div>
     </section>
 
     <section class="closing">
@@ -381,18 +365,78 @@
       const kehadiran = document.getElementById('kehadiran').value;
       const ucapan = document.getElementById('ucapan').value.trim();
 
-      let pesan = `*Konfirmasi Kehadiran - Edo & Destri*%0A%0A`;
-      pesan += `Nama: ${nama}%0A`;
-      pesan += `Jumlah Tamu: ${jumlah}%0A`;
-      pesan += `Kehadiran: ${kehadiran}%0A`;
-      if (ucapan) pesan += `Ucapan: ${ucapan}%0A`;
+      if (!nama) return;
 
-      // Ganti nomor di bawah dengan nomor WhatsApp kamu (format 628xxx)
-      const nomorWA = '6281234567890'; // <-- GANTI NOMOR INI
-      window.open(`https://wa.me/${nomorWA}?text=${pesan}`, '_blank');
-      
-      showToast('Membuka WhatsApp...');
+      const data = {
+        id: Date.now(),
+        nama: nama,
+        jumlah: jumlah,
+        kehadiran: kehadiran,
+        ucapan: ucapan,
+        waktu: new Date().toLocaleString('id-ID')
+      };
+
+      // Simpan ke localStorage
+      let list = JSON.parse(localStorage.getItem('rsvpList') || '[]');
+      list.unshift(data); // terbaru di atas
+      localStorage.setItem('rsvpList', JSON.stringify(list));
+
+      // Tampilkan ulang
+      renderRSVPList();
+
+      // Reset form
       document.getElementById('rsvpForm').reset();
+      showToast('Terima kasih! Konfirmasi berhasil dikirim.');
+    }
+
+    function renderRSVPList() {
+      const container = document.getElementById('rsvpList');
+      if (!container) return;
+
+      const list = JSON.parse(localStorage.getItem('rsvpList') || '[]');
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <p style="text-align:center; color:rgba(255,255,255,0.45); font-size:0.95rem; padding:1.5rem 0;">
+            Belum ada ucapan. Jadilah yang pertama!
+          </p>`;
+        return;
+      }
+
+      let html = '';
+
+      list.forEach(item => {
+        const badgeColor = item.kehadiran === 'Hadir' ? '#4caf50' : '#e57373';
+        const badgeText = item.kehadiran === 'Hadir' ? 'Hadir' : 'Tidak Hadir';
+        html += `
+          <div style="
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(201,168,108,0.22);
+            border-radius: 14px;
+            padding: 1.25rem 1.4rem;
+            margin-bottom: 1rem;
+          ">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem; gap:0.75rem;">
+              <strong style="color:#fff; font-size:1.05rem;">${item.nama}</strong>
+              <span style="
+                background:${badgeColor};
+                color:#fff;
+                font-size:0.68rem;
+                padding:3px 11px;
+                border-radius:20px;
+                letter-spacing:0.4px;
+                white-space:nowrap;
+              ">${badgeText}</span>
+            </div>
+            <div style="font-size:0.78rem; color:rgba(255,255,255,0.5); margin-bottom:0.55rem;">
+              ${item.jumlah} Orang • ${item.waktu}
+            </div>
+            ${item.ucapan ? `<p style="font-size:0.92rem; color:rgba(255,255,255,0.88); line-height:1.55; margin:0; white-space:pre-wrap;">${item.ucapan}</p>` : ''}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
     }
 
     function showToast(msg) {
@@ -401,6 +445,15 @@
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 2500);
     }
+
+    // Tampilkan daftar saat halaman dibuka
+    document.addEventListener('DOMContentLoaded', renderRSVPList);
+    // Juga panggil setelah undangan dibuka
+    const originalOpen = openInvitation;
+    openInvitation = function() {
+      originalOpen();
+      setTimeout(renderRSVPList, 500);
+    };
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
